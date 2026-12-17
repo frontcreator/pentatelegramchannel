@@ -5,7 +5,7 @@ const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
 
-const channelName = process.argv[2];
+const channelName = process.argv[4];
 
 if (!channelName) {
   throw new Error('Не указано имя канала! Запускайте так: node scripts/autopost.js <имя_папки>');

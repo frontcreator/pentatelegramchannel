@@ -1,9 +1,9 @@
-name: Autopost - Channel 1 (Tech)
+name: Autopost - Channel penta02 (penta02)
 
 on:
   schedule:
-    # Например, каждый день в 12:00 UTC (17:00 по времени Павлодара / Астаны)
-    - cron: '0 11 * * *'
+    # Например, каждый день в 12:00 UTC (17:00 по времени Астаны)
+    - cron: '0 12 * * *'
   workflow_dispatch:
 
 permissions:
@@ -26,16 +26,16 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID_TECH }}
-        run: node scripts/autopost.js tech
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID_PENTA02 }}
+        run: node scripts/autopost.js penta02
 
       - name: Save post history
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@https://github.com"
-          git add channels/tech/
+          git add channels/penta02/
           if ! git diff --quiet || ! git diff --staged --quiet; then
-            git commit -m "chore(tech): update post history"
+            git commit -m "chore(penta02): update post history"
             git pull --rebase
             git push
           fi
