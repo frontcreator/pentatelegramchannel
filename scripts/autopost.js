@@ -91,9 +91,9 @@ async function generateWithFallback(prompt) {
       console.warn(`[${channelName}] Модель ${model} недоступна (${response.status}): ${errorMessage}`);
       errors.push(`[Круг ${round}] ${model} (${response.status}): ${errorMessage}`);
 
-      // Если сервер перегружен (503) или сработал лимит (429), ждем 10 секунд перед следующей моделью
+      // Если сервер перегружен (503) или сработал лимит (429), ждем 15 секунд перед следующей моделью
       if (response.status === 503 || response.status === 429) {
-        await sleep(10000);
+        await sleep(15000);
       }
     }
 
